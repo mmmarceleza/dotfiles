@@ -8,6 +8,10 @@ status_indicators = "dots"
 # Wider sidebar so space and tab names in the agent panel are not truncated
 sidebar_width = 34
 sidebar_max_width = 40
+# Show which pane holds the agent when a tab is split
+show_agent_labels_on_pane_borders = true
+# Most spaces have a single tab; reclaim the tab bar row
+hide_tab_bar_when_single_tab = true
 
 # Agent panel: space name + agent on row 1, tab name on its own row 2
 [ui.sidebar.agents]
@@ -16,6 +20,46 @@ rows = [
   ["tab"],
 ]
 
+# Claude Code sets the terminal title to a session summary; show it dimmed
+[ui.sidebar.agents.rows_by_agent]
+claude = [
+  ["state_icon", "workspace", "tab"],
+  [{ token = "terminal_title_stripped", dim = true }],
+]
+
 [theme]
 name = "catppuccin"
 auto_switch = false
+
+[keys]
+# Walk agents in panel order (priority sort: agents that need you come first)
+next_agent = "prefix+a"
+previous_agent = "prefix+shift+a"
+focus_agent = "prefix+alt+1..9"
+switch_workspace = "prefix+shift+1..9"
+last_pane = "prefix+semicolon"
+
+# Popups open in the focused pane's working directory
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "lazygit"
+width = "90%"
+height = "90%"
+description = "lazygit in the focused pane's repo"
+
+[[keys.command]]
+key = "prefix+alt+k"
+type = "popup"
+command = "k9s"
+width = "95%"
+height = "95%"
+description = "k9s with the current kube context"
+
+[[keys.command]]
+key = "prefix+alt+f"
+type = "popup"
+command = "yazi"
+width = "85%"
+height = "85%"
+description = "yazi file browser"
