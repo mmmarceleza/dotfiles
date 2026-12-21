@@ -77,7 +77,6 @@ readonly HELM_REPOS=(
   "autoscaler           https://kubernetes.github.io/autoscaler"
   "aws-ebs-csi-driver   https://kubernetes-sigs.github.io/aws-ebs-csi-driver"
   "aws-efs-csi-driver   https://kubernetes-sigs.github.io/aws-efs-csi-driver"
-  "bitnami              https://charts.bitnami.com/bitnami"
   "eks                  https://aws.github.io/eks-charts"
   "elastic              https://helm.elastic.co"
   "external-dns         https://kubernetes-sigs.github.io/external-dns/"
