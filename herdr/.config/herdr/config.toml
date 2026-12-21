@@ -1,0 +1,21 @@
+onboarding = false
+
+[ui.toast]
+delivery = "system"
+
+[ui]
+status_indicators = "dots"
+# Wider sidebar so space and tab names in the agent panel are not truncated
+sidebar_width = 34
+sidebar_max_width = 40
+
+# Agent panel: space name + agent on row 1, tab name on its own row 2
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "workspace", { token = "agent", dim = true }],
+  ["tab"],
+]
+
+[theme]
+name = "catppuccin"
+auto_switch = false

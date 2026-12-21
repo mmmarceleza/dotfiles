@@ -80,6 +80,7 @@ cd dotfiles
 | espanso   | Text expander                        |
 | gamemode  | Feral GameMode gaming optimisations  |
 | git       | Git configuration                    |
+| herdr     | Herdr terminal workspace for agents  |
 | kanata    | Keyboard remapping                   |
 | konsole   | KDE Konsole terminal                 |
 | nvim      | Neovim configuration (Lua-based)     |
