@@ -65,6 +65,10 @@ bindkey '^[[C'  forward-char                       # Right arrow key - Move curs
 bindkey '^[[D'  backward-char                      # Left arrow key - Move cursor backward by one character
 bindkey '^[[5~' history-beginning-search-backward  # Page Up key - Search history backward from current input
 bindkey '^[[6~' history-beginning-search-forward   # Page Down key - Search history forward from current input
+# Terminals and Herdr use PageUp/PageDown (with or without Shift) for scrolling,
+# so Ctrl+P/Ctrl+N are the conflict-free keys for the same history search
+bindkey '^P' history-beginning-search-backward     # Ctrl + P - Search history backward from current input
+bindkey '^N' history-beginning-search-forward      # Ctrl + N - Search history forward from current input
 bindkey '^[Oc' forward-word                        # Alt + Right Arrow - Move forward by one word
 bindkey '^[Od' backward-word                       # Alt + Left Arrow - Move backward by one word
 bindkey '^[[1;5D' backward-word                    # Ctrl + Left Arrow - Move cursor back by one word
