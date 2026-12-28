@@ -243,6 +243,36 @@ kannotation() {
   fi
 }
 
+# Show the kubelet's effective (merged) config for a node: defaults, config
+# files, drop-ins and command-line flags, as the kubelet actually uses them.
+# An optional jq filter narrows the output.
+k3mkubeletconfig() {
+  if [[ $# -lt 1 ]]; then
+    echo "Use: k3mkubeletconfig <node> [jq-filter]"
+    echo "Example: k3mkubeletconfig my-node-01"
+    echo "         k3mkubeletconfig my-node-01 '{evictionHard, systemReserved, kubeReserved}'"
+    return 1
+  fi
+
+  local node="$1"
+  local filter="${2:-.}"
+  local output
+
+  if ! output=$(kubectl get --raw "/api/v1/nodes/${node}/proxy/configz"); then
+    echo "Failed to read kubelet config for node $node" >&2
+    return 1
+  fi
+  printf '%s\n' "$output" | jq ".kubeletconfig | ${filter}"
+}
+
+# Complete node names for k3mkubeletconfig in zsh
+if [[ -n "$ZSH_VERSION" ]] && (( $+functions[compdef] )); then
+  _k3mkubeletconfig() {
+    (( CURRENT == 2 )) && compadd -- ${(f)"$(kubectl get nodes -o name 2>/dev/null | sed 's|^node/||')"}
+  }
+  compdef _k3mkubeletconfig k3mkubeletconfig
+fi
+
 function gcp-terraform() {
     # Obtém o PID do processo do Konsole
     local pid=$(pidof -s konsole)
