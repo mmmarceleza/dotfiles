@@ -127,6 +127,9 @@ zstyle ':fzf-tab:complete:(-command-|-parameter-|-brace-parameter-|export|unset|
 # -----------------------------------------------------------------------------
 
 # ------------------------- Autoload and Initialization -------------------------
+# User-level completions (e.g. herdr, installed via its own script, not pacman)
+fpath=(~/.local/share/zsh/site-functions $fpath)
+
 autoload -U compinit colors zcalc
 # Autoload functions for completion initialization, color support, and calculator
 # - `compinit`: Initializes the completion system
